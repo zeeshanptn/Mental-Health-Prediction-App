@@ -1,6 +1,8 @@
 import streamlit as st
 import joblib
 import pandas as pd
+import traceback
+import joblib
 
 # -------------------------------------------------
 # PAGE CONFIG
@@ -67,7 +69,13 @@ div[data-testid="stMetric"]{
 # -------------------------------------------------
 # LOAD MODEL
 # -------------------------------------------------
-model = joblib.load("Mental_Health_Model.pkl")
+
+
+try:
+    model = joblib.load("Mental_Health_Model.pkl")
+except Exception:
+    traceback.print_exc()
+    raise
 
 # -------------------------------------------------
 # SIDEBAR
